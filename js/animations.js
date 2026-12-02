@@ -121,15 +121,12 @@
     }
   }
 
-  // ── Contact form → Telegram ────────────────────────────────────────────────
+  // ── Contact form → /api/contact ────────────────────────────────────────────────
   const form = document.getElementById('contactForm');
   if (form) {
-    const TG_TOKEN   = '8748998672:AAFpYV9XINFkoRL3uIXm1ngznvjzMSfXvuQ';
-    const TG_CHAT_ID = '7658502739';
-    const TG_URL     = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`;
-
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!form.reportValidity()) return;
 
       const name    = form.name.value.trim();
       const email   = form.email.value.trim();
@@ -139,17 +136,11 @@
       btn.textContent = 'Sending…';
       btn.disabled = true;
 
-      const text =
-        `📬 <b>New message from Portfolio</b>\n\n` +
-        `👤 <b>Name:</b> ${name}\n` +
-        `📧 <b>Email:</b> ${email}\n\n` +
-        `💬 <b>Message:</b>\n${message}`;
-
       try {
-        const res = await fetch(TG_URL, {
+        const res = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: TG_CHAT_ID, text, parse_mode: 'HTML' }),
+          body: JSON.stringify({ name, email, message, website: form.website?.value || '' }),
         });
 
         if (!res.ok) throw new Error('API error');
