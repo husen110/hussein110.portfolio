@@ -149,7 +149,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; padding
   .numbers > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; align-items: center; }
   .numbers dd { font-size: 2.6rem; }
   .numbers dt { margin: 0; }
-  .screens img { max-width: 19rem; width: 100%; }
+  .screens li { width: 100%; max-width: 24rem; margin-inline: auto; }
+  .screens img { width: 100%; }
   .time li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
