@@ -108,7 +108,10 @@ a { color: inherit; }
 
 /* About */
 .about { padding-block: var(--gap); background: var(--soft); }
-.about figure img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 60%; border-radius: 1.75rem; }
+.photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem clamp(1.5rem, 3vw, 2.5rem); margin-top: 1.75rem; }
+.photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 1.5rem; }
+.photos .logo { padding: 24%; object-fit: contain; background: #fff; }
+.photos .team { object-position: 50% 80%; }
 figcaption { margin-top: .75rem; font-size: .925rem; }
 .sub { margin-top: clamp(3rem, 6vw, 4.5rem); font-size: 1.4rem; }
 .time { margin-top: 1.25rem; }
@@ -140,6 +143,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; padding
   .photo { max-width: 34rem; }
   .strip ul { grid-template-columns: repeat(2, 1fr); gap: 2.25rem 1rem; }
   .strip li:last-child { grid-column: 1 / -1; }
+  .photos { grid-template-columns: repeat(2, 1fr); gap: 1.75rem 1rem; }
 }
 @media (max-width: 700px) {
   .nav { flex-wrap: wrap; gap: .25rem 1rem; padding-block: 1rem; }
